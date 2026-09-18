@@ -1,0 +1,22 @@
+{
+  "project": "trajectory",
+  "demo_kind": "synthetic_rule_demo",
+  "model_inference": false,
+  "model_metrics": null,
+  "reproduce": "python demo.py",
+  "functions_executed": [
+    "global_pose_to_current_ego",
+    "classify_instruction"
+  ],
+  "cases": [
+    "left",
+    "straight",
+    "right",
+    "low_motion",
+    "conflicting_motion"
+  ],
+  "artifacts": {
+    "trajectory_demo.png": "../assets/trajectory_demo.png",
+    "trajectory_demo.json": "../assets/trajectory_demo.json"
+  }
+}

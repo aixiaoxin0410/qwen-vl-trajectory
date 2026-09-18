@@ -1,16 +1,32 @@
-# 文本引导轨迹预测原型
+# Qwen-VL Trajectory · 文本引导轨迹预测原型
 
 [![CPU checks](https://github.com/aixiaoxin0410/qwen-vl-trajectory/actions/workflows/ci.yml/badge.svg)](https://github.com/aixiaoxin0410/qwen-vl-trajectory/actions/workflows/ci.yml)
 
-[演示代码](demo.py) · [训练入口](train_remote.py) · [轻量测试](tests/) · [CI 配置](.github/workflows/ci.yml)
+将前视图像与驾驶指令接入冻结的 Qwen2.5-VL，通过可训练查询头回归未来 3 秒的 6 个轨迹点。
 
-前视图像 + 驾驶指令 → 冻结的 Qwen2.5-VL → 可训练轨迹查询头 → 未来 3 秒的 6 个二维轨迹点。
+![三种运动模式在未来三秒逐步展开](assets/trajectory_horizon.gif)
 
-项目重点是打通多模态特征到连续坐标回归的原型链路：nuScenes 数据整理、坐标变换、弱指令生成、训练与离线指标、HTTP 推理及可视化。**当前公开仓库没有训练完成的权重，也不报告 Qwen 预测效果、ADE/FDE 数值或闭环驾驶能力。**
+**动态演示：** 左转、直行、右转在同一 ego 坐标系中展开；每 0.5 秒一个轨迹点，播放时线性插值。
 
-![可复现的合成轨迹与规则检查](assets/trajectory_demo.png)
+画廊中的轨迹来自合成位姿与项目实际规则函数，架构图为代码结构示意；完整数据和来源见 [轨迹 JSON](assets/trajectory_demo.json) 与 [生成清单](examples/demo_manifest.json)。
 
-> 上图是 **SYNTHETIC / RULE DEMO**：合成全局位姿经过项目实际坐标变换和指令规则函数生成。展示的是坐标与规则的工作方式，不是模型预测曲线。完整输入、中间量和判定理由在 [trajectory_demo.json](assets/trajectory_demo.json)。
+### 01 · 从全局位姿到当前车体坐标
+
+![同一轨迹在全局与当前ego坐标下的对照](assets/coordinate_frames.png)
+
+当前车体平移成为原点，再通过姿态旋转统一坐标；图中两个终点来自同一条轨迹。
+
+### 02 · 把弱指令的保留与拒绝理由展示出来
+
+![一致左转、低位移与方向冲突的规则对照](assets/instruction_audit.png)
+
+位置折线与航向箭头共同解释判定：方向一致时保留左转，低位移或方向冲突时返回 uncertain。
+
+### 03 · 冻结骨干与可训练轨迹头
+
+![Qwen特征与轨迹查询头架构示意](assets/model_architecture.png)
+
+图像和指令形成多模态记忆，6 个可学习 query 通过 Transformer Decoder 读取特征，再由 MLP 输出米制坐标。
 
 ## 直接运行展示
 
@@ -24,9 +40,11 @@ python demo.py
 python -m unittest discover -s tests -v
 ```
 
-输出为 [assets/trajectory_demo.png](assets/trajectory_demo.png)、[同名 JSON](assets/trajectory_demo.json) 和 [examples/demo_manifest.json](examples/demo_manifest.json)。也可以使用 `--output-dir /your/output` 指定目录。演示包含左转、直行、右转，以及低位移、横移与航向冲突时的拒绝判定；它直接调用 `global_pose_to_current_ego()` 和 `classify_instruction()`，没有另写一套只用于画图的规则。
+一次生成 4 张 PNG、1 个 GIF、[轨迹 JSON](assets/trajectory_demo.json) 和 [来源清单](examples/demo_manifest.json)。除上方画廊外，还包含 [静态规则总览](assets/trajectory_demo.png)。使用 `--output-dir /your/output` 可指定目录；`python visualize_gallery.py` 可单独重建新增的 3 张图和动图。
 
-[GitHub Actions](.github/workflows/ci.yml) 配置为在 Ubuntu 和 Windows 的 Python 3.11 环境安装轻量依赖、运行单元测试和演示，并上传 PNG / JSON 产物。徽章显示远程执行状态；本地演示和测试不依赖其他仓库。
+轨迹数据直接调用 `global_pose_to_current_ego()` 和 `classify_instruction()`。绘图入口 [visualize_gallery.py](visualize_gallery.py) 从这些输出读取坐标、规则理由和阈值，使用 NumPy + Pillow 绘制；GIF 为固定 31 帧，结果可以反复生成。
+
+[GitHub Actions](.github/workflows/ci.yml) 在 Ubuntu 和 Windows 的 Python 3.11 环境安装轻量依赖、运行单元测试和演示，并上传 PNG / GIF / JSON 产物。徽章显示远程执行状态。
 
 ## 方案与实现
 
@@ -111,6 +129,8 @@ python evaluate_predictions.py --input outputs/predictions_with_gt.jsonl --proto
 
 ## 验证范围
 
+当前仓库提供数据整理、模型结构、训练、HTTP 推理及可视化原型。公开展示已验证合成位姿、规则与工程链路；尚未提供训练完成的 Qwen 轨迹头权重、真实数据 ADE/FDE 或闭环驾驶结果。
+
 | 已验证 | 尚未验证 |
 | --- | --- |
 | 坐标旋转/平移、四元数归一化与无效值、角度跨 ±180° | nuScenes 全数据预处理与地图覆盖情况 |
@@ -129,7 +149,7 @@ python evaluate_predictions.py --input outputs/predictions_with_gt.jsonl --proto
 | [train_remote.py](train_remote.py) | 训练与验证 |
 | [remote_server.py](remote_server.py) / [local_client.py](local_client.py) | HTTP 推理接口与客户端 |
 | [trajectory_io.py](trajectory_io.py) | 数据记录和评估校验 |
-| [demo.py](demo.py) / [visuals.py](visuals.py) | 合成演示与绘图 |
+| [demo.py](demo.py) / [visuals.py](visuals.py) / [visualize_gallery.py](visualize_gallery.py) | 合成演示、坐标与规则画廊、架构图及动图 |
 | [visualize_prediction.py](visualize_prediction.py) / [evaluate_predictions.py](evaluate_predictions.py) | 真实结果检查入口 |
 | [tests/](tests/) | 轻量测试 |
 | [assets/](assets/) / [examples/](examples/) | 可复现展示图、轨迹数据和来源清单 |

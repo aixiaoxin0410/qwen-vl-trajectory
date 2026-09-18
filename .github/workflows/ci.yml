@@ -34,6 +34,7 @@ jobs:
           name: trajectory-demo-${{ matrix.os }}
           path: |
             assets/*.png
+            assets/*.gif
             assets/*.json
             examples/demo_manifest.json
           if-no-files-found: error

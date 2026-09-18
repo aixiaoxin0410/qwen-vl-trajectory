@@ -203,6 +203,9 @@ def main():
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     render_demo(result, args.output_dir / "trajectory_demo.png")
+    from visualize_gallery import generate_gallery
+
+    gallery = generate_gallery(result, args.output_dir)
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest = {
         "project": "trajectory",
@@ -212,18 +215,23 @@ def main():
         "reproduce": "python demo.py",
         "functions_executed": ["global_pose_to_current_ego", "classify_instruction"],
         "cases": [r["case"] for r in result["cases"]],
+        "visual_gallery": gallery,
         "artifacts": {
             name: Path(
                 os.path.relpath(args.output_dir / name, args.manifest.parent)
             ).as_posix()
-            for name in ["trajectory_demo.png", "trajectory_demo.json"]
+            for name in [
+                "trajectory_demo.png",
+                "trajectory_demo.json",
+                *gallery["artifacts"],
+            ]
         },
     }
     args.manifest.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(
-        f"Wrote {output} and trajectory_demo.png (synthetic rules only; no model metrics)."
+        f"Wrote {output}, four PNG figures and one GIF (synthetic rules and architecture)."
     )
 
 

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="424" viewBox="0 0 980 424" role="img" aria-label="Mean three-second trajectory error in meters">
+<rect width="980" height="424" fill="#f6f9fc" rx="16"/><g fill="#183449" font-family="Arial, sans-serif">
+<text x="32" y="40" font-size="24" font-weight="700">How does training-set size change trajectory error?</text>
+<text x="32" y="68" font-size="16" font-weight="400">Frozen Qwen2.5-VL-3B  /  300 held-out anchors  /  three seeds  /  lower is better</text>
+<text x="36" y="109" font-size="15" font-weight="700">Model</text>
+<text x="336" y="109" font-size="15" font-weight="700">ADE (m)</text>
+<text x="698" y="109" font-size="15" font-weight="700">FDE (m)</text>
+<text x="36" y="142" font-size="15" font-weight="400">250   /   one frame + history</text>
+<rect x="336" y="128" width="225.076" height="15" fill="#4578a7" rx="3"/>
+<text x="570.0764111894875" y="142" font-size="15" font-weight="600">1.521</text>
+<rect x="698" y="128" width="188.892" height="15" fill="#4578a7" rx="3"/>
+<text x="895.8924650155122" y="142" font-size="15" font-weight="600">3.097</text>
+<text x="36" y="186" font-size="15" font-weight="400">500   /   one frame + history</text>
+<rect x="336" y="172" width="218.209" height="15" fill="#4578a7" rx="3"/>
+<text x="563.2087228121943" y="186" font-size="15" font-weight="600">1.474</text>
+<rect x="698" y="172" width="183.248" height="15" fill="#4578a7" rx="3"/>
+<text x="890.2484905119144" y="186" font-size="15" font-weight="600">3.004</text>
+<text x="36" y="230" font-size="15" font-weight="700">1,000   /   one frame + history</text>
+<rect x="336" y="216" width="197.768" height="15" fill="#087968" rx="3"/>
+<text x="542.7677194552099" y="230" font-size="15" font-weight="600">1.336</text>
+<rect x="698" y="216" width="162.322" height="15" fill="#087968" rx="3"/>
+<text x="869.322005146639" y="230" font-size="15" font-weight="600">2.661</text>
+<text x="36" y="274" font-size="15" font-weight="400">1,000   /   history only</text>
+<rect x="336" y="260" width="192.723" height="15" fill="#7896ad" rx="3"/>
+<text x="537.7226007857902" y="274" font-size="15" font-weight="600">1.302</text>
+<rect x="698" y="260" width="166.209" height="15" fill="#7896ad" rx="3"/>
+<text x="873.2085452597568" y="274" font-size="15" font-weight="600">2.725</text>
+<text x="36" y="318" font-size="15" font-weight="400">1,000   /   three frames + history</text>
+<rect x="336" y="304" width="197.737" height="15" fill="#7896ad" rx="3"/>
+<text x="542.736714839119" y="318" font-size="15" font-weight="600">1.336</text>
+<rect x="698" y="304" width="165.009" height="15" fill="#7896ad" rx="3"/>
+<text x="872.0093061445149" y="318" font-size="15" font-weight="600">2.705</text>
+<text x="36" y="362" font-size="15" font-weight="400">1,000   /   three frames + history + text</text>
+<rect x="336" y="348" width="236.983" height="15" fill="#7896ad" rx="3"/>
+<text x="581.9826731117824" y="362" font-size="15" font-weight="600">1.601</text>
+<rect x="698" y="348" width="183.732" height="15" fill="#7896ad" rx="3"/>
+<text x="890.7318831345551" y="362" font-size="15" font-weight="600">3.012</text>
+<text x="36" y="402" font-size="14" font-weight="400">All groups use 630 optimizer steps. Text is derived from future poses and only used as an oracle control.</text>
+</g></svg>

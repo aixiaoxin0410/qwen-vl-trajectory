@@ -1,0 +1,12 @@
+cache/
+logs/
+results/
+data/
+*.pt
+*.npz
+*.zip
+*.json
+*.jsonl
+*.sha256
+*.log
+*.jpg

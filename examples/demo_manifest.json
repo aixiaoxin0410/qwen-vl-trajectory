@@ -1,0 +1,41 @@
+{
+  "project": "trajectory",
+  "demo_kind": "synthetic_rule_demo",
+  "model_inference": false,
+  "model_metrics": null,
+  "reproduce": "python demo.py",
+  "functions_executed": [
+    "global_pose_to_current_ego",
+    "classify_instruction"
+  ],
+  "cases": [
+    "left",
+    "straight",
+    "right",
+    "low_motion",
+    "conflicting_motion"
+  ],
+  "visual_gallery": {
+    "artifacts": {
+      "coordinate_frames.png": "synthetic_pose_coordinate_transform",
+      "instruction_audit.png": "synthetic_pose_rule_outputs",
+      "model_architecture.png": "architecture_schematic",
+      "trajectory_horizon.gif": "synthetic_pose_animation"
+    },
+    "animation": {
+      "frames": 31,
+      "horizon_s": 3.0,
+      "sample_interval_s": 0.5,
+      "playback_duration_ms": 4200,
+      "interpolation": "linear between synthetic samples"
+    }
+  },
+  "artifacts": {
+    "trajectory_demo.png": "../assets/trajectory_demo.png",
+    "trajectory_demo.json": "../assets/trajectory_demo.json",
+    "coordinate_frames.png": "../assets/coordinate_frames.png",
+    "instruction_audit.png": "../assets/instruction_audit.png",
+    "model_architecture.png": "../assets/model_architecture.png",
+    "trajectory_horizon.gif": "../assets/trajectory_horizon.gif"
+  }
+}

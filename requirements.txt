@@ -1,0 +1,11 @@
+-r requirements-demo.txt
+torch>=2.4,<3
+torchvision>=0.19,<1
+transformers>=4.57.1,<5
+qwen-vl-utils>=0.0.14,<0.1
+accelerate>=1,<2
+nuscenes-devkit>=1.1.11,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20,<1
+requests>=2.32,<3
